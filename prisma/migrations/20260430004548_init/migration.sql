@@ -12,7 +12,16 @@ CREATE TABLE "Post" (
     "content" TEXT,
     "published" BOOLEAN DEFAULT false,
     "authorId" INTEGER,
+    
     CONSTRAINT "Post_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "User" ("id") ON DELETE SET NULL ON UPDATE CASCADE
+);
+
+CREATE TABLE "Local" (
+    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "name" TEXT NOT NULL,
+    "longitude" REAL NOT NULL,
+    "latitude" REAL NOT NULL,
+    "type" TEXT NOT NULL
 );
 
 -- CreateIndex

@@ -385,7 +385,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  Post: 'Post'
+  Post: 'Post',
+  Local: 'Local'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -401,7 +402,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post"
+    modelProps: "user" | "post" | "local"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -553,6 +554,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Local: {
+      payload: Prisma.$LocalPayload<ExtArgs>
+      fields: Prisma.LocalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        findFirst: {
+          args: Prisma.LocalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        findMany: {
+          args: Prisma.LocalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>[]
+        }
+        create: {
+          args: Prisma.LocalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        createMany: {
+          args: Prisma.LocalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LocalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>[]
+        }
+        delete: {
+          args: Prisma.LocalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        update: {
+          args: Prisma.LocalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        deleteMany: {
+          args: Prisma.LocalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LocalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>[]
+        }
+        upsert: {
+          args: Prisma.LocalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalPayload>
+        }
+        aggregate: {
+          args: Prisma.LocalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocal>
+        }
+        groupBy: {
+          args: Prisma.LocalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -592,7 +667,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
-  name: 'name'
+  name: 'name',
+  password: 'password'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -607,6 +683,16 @@ export const PostScalarFieldEnum = {
 } as const
 
 export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
+
+
+export const LocalScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  longitude: 'longitude',
+  latitude: 'latitude'
+} as const
+
+export type LocalScalarFieldEnum = (typeof LocalScalarFieldEnum)[keyof typeof LocalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -770,6 +856,7 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   post?: Prisma.PostOmit
+  local?: Prisma.LocalOmit
 }
 
 /* Types for Logging */
